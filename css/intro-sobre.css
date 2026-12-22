@@ -1,0 +1,440 @@
+/* =====================================================================
+   css/intro-sobre.css
+   Intro 3D (4s) con texto despejado, floración de rosas 3D (2s)
+   y sobre cerrado de papelería de lujo con SVG exacto y lacre real.
+   ===================================================================== */
+
+/* ---- INTRO 3D DE 4 SEGUNDOS ---- */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background:
+    radial-gradient(circle at 50% 38%, #6d2342 0%, #310e20 52%, #15050e 100%);
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.intro-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.intro-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Sombra degradada inferior para que el texto siempre sea nítido */
+.intro-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36vh;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(20, 5, 13, 0.88) 0%,
+    rgba(24, 7, 16, 0.45) 55%,
+    transparent 100%
+  );
+}
+
+/* Título fijado en la zona baja despejada (nunca encima de las rosas/corazón) */
+.intro-copy {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(48px, calc(env(safe-area-inset-bottom) + 34px));
+  z-index: 3;
+  text-align: center;
+  pointer-events: none;
+  padding: 0 24px;
+  animation: introCopyRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes introCopyRise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.intro-eyebrow {
+  margin: 0 0 6px;
+  font-size: clamp(10px, 2.2vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.92;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.intro-title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 8.5vw, 4.3rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: #fff8f0;
+  text-shadow:
+    0 4px 20px rgba(212, 86, 126, 0.62),
+    0 0 26px rgba(236, 212, 157, 0.38);
+}
+
+.intro-skip {
+  position: fixed;
+  right: 18px;
+  top: max(16px, env(safe-area-inset-top));
+  z-index: 4;
+  padding: 7px 17px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 212, 157, 0.45);
+  background: rgba(34, 10, 22, 0.55);
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.intro-progress-track {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  z-index: 4;
+}
+
+.intro-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #b88a44 0%, #f1d9a2 50%, #e07f99 100%);
+  box-shadow: 0 0 12px rgba(241, 217, 162, 0.7);
+  transition: width 0.08s linear;
+}
+
+@media (max-height: 540px) {
+  .intro-copy {
+    bottom: 24px;
+  }
+  .intro-title {
+    font-size: clamp(2.1rem, 7vw, 3.2rem);
+  }
+}
+
+/* ---- FLORACIÓN DE ROSAS EN 3D (2 SEGUNDOS) ---- */
+.roses-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.roses-overlay.is-active {
+  opacity: 1;
+}
+
+.roses-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.roses-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ---- VISTA DEL SOBRE CERRADO 3D DE LUJO ---- */
+.envelope-view {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 8px;
+  animation: fadeUpSoft 0.85s ease both;
+}
+
+@keyframes fadeUpSoft {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.envelope-eyebrow {
+  margin: 0 0 4px;
+  font-size: clamp(10px, 2.3vw, 11.5px);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.92;
+}
+
+.envelope-recipient {
+  margin: 0 0 clamp(18px, 4vh, 30px);
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 10vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #fff8f0;
+  text-shadow: 0 6px 26px rgba(206, 94, 130, 0.5), 0 0 20px rgba(236, 212, 157, 0.28);
+}
+
+.envelope-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Halo cálido champán-rosado detrás del sobre para darle protagonismo */
+.envelope-spotlight {
+  position: absolute;
+  width: 145%;
+  height: 155%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(244, 198, 178, 0.28) 0%,
+    rgba(196, 92, 128, 0.14) 45%,
+    transparent 72%
+  );
+  filter: blur(18px);
+}
+
+.envelope-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  perspective: 1200px;
+  outline: none;
+}
+
+.envelope-3d {
+  position: relative;
+  width: min(86vw, 340px);
+  aspect-ratio: 340 / 224;
+  transform-style: preserve-3d;
+  filter:
+    drop-shadow(0 28px 46px rgba(10, 2, 8, 0.6))
+    drop-shadow(0 6px 14px rgba(10, 2, 8, 0.34));
+  animation: envelopeFloat 4.4s ease-in-out infinite;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes envelopeFloat {
+  0%, 100% { transform: translateY(0) rotateX(1.5deg); }
+  50% { transform: translateY(-7px) rotateX(0deg); }
+}
+
+.envelope-btn:hover .envelope-3d {
+  transform: translateY(-6px) scale(1.022);
+}
+
+.envelope-3d.is-opening {
+  animation: none;
+  transform: scale(1.03) translateY(10px);
+}
+
+/* Base trasera del sobre con forro interior elegante */
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #efe2cf 0%, #d8c0a4 100%);
+  border: 1px solid rgba(200, 162, 90, 0.55);
+}
+
+.env-liner {
+  position: absolute;
+  inset: 5px;
+  border-radius: 10px;
+  opacity: 0.92;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(236, 212, 157, 0.24), transparent 60%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(122, 24, 52, 0.08) 0px,
+      rgba(122, 24, 52, 0.08) 6px,
+      rgba(200, 162, 90, 0.07) 6px,
+      rgba(200, 162, 90, 0.07) 12px
+    ),
+    linear-gradient(180deg, #5e152b 0%, #872340 100%);
+}
+
+/* Carta interior que asoma al abrir */
+.env-letter-peek {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 10%;
+  height: 78%;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fffdf9 0%, #f5ebdf 100%);
+  border: 1px solid rgba(198, 159, 84, 0.65);
+  box-shadow: 0 8px 22px rgba(38, 10, 22, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 16px;
+  gap: 2px;
+  font-family: var(--font-script);
+  font-size: clamp(1.35rem, 4.6vw, 1.65rem);
+  color: var(--wine);
+  z-index: 2;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
+}
+
+.peek-ornament {
+  font-size: 11px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.envelope-3d.is-opening .env-letter-peek {
+  transform: translateY(-64%);
+}
+
+/* Bolsillo frontal SVG (mantiene border-radius exacto y líneas doradas finas) */
+.env-front-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Solapa superior SVG (esquinas redondeadas r=14 exactas, cero triángulos sobresaliendo) */
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58.9%;
+  transform-origin: top center;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 7px 9px rgba(42, 12, 24, 0.18));
+  transition: transform 0.65s cubic-bezier(0.32, 0, 0.2, 1), z-index 0s linear 0.3s;
+}
+
+.env-flap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.envelope-3d.is-opening .env-flap {
+  transform: rotateX(176deg);
+  z-index: 1;
+}
+
+/* Sello de lacre orgánico en relieve con monograma dorado */
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 53.5%;
+  transform: translate(-50%, -50%);
+  width: 74px;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  filter: drop-shadow(0 8px 14px rgba(24, 4, 12, 0.48));
+  transition: transform 0.45s ease, opacity 0.35s ease;
+}
+
+.env-seal-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.env-seal-letter {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-script);
+  font-size: 2.15rem;
+  color: #f9e4b4;
+  line-height: 1;
+  transform: translate(-1px, 2px);
+  text-shadow: 0 2px 5px rgba(24, 4, 10, 0.55);
+}
+
+.envelope-btn:hover .env-seal {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.envelope-3d.is-opening .env-seal {
+  transform: translate(-50%, -50%) scale(0.76);
+  opacity: 0;
+}
+
+.envelope-hint {
+  margin: clamp(18px, 3.6vh, 26px) 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 3.2vw, 1.12rem);
+  color: rgba(250, 238, 222, 0.9);
+  letter-spacing: 0.03em;
+  animation: hintPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+/* Ajuste para pantallas horizontales bajas (ej. laptop o ventana recortada) */
+@media (max-height: 600px) {
+  .envelope-recipient {
+    font-size: clamp(2.1rem, 7vw, 2.9rem);
+    margin-bottom: 12px;
+  }
+  .envelope-3d {
+    width: min(74vw, 286px);
+  }
+  .env-seal {
+    width: 62px;
+    height: 62px;
+  }
+  .env-seal-letter {
+    font-size: 1.85rem;
+  }
+  .envelope-hint {
+    margin-top: 14px;
+  }
+}

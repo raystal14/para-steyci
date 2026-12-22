@@ -1,0 +1,172 @@
+/* =====================================================================
+   css/oso.css
+   Modal del oso de peluche 3D articulado a pantalla completa.
+   ===================================================================== */
+
+.bear-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: radial-gradient(circle at 50% 42%, #551d36 0%, #2a0d1d 58%, #15060f 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(28px, calc(env(safe-area-inset-top) + 18px)) 20px max(28px, calc(env(safe-area-inset-bottom) + 18px));
+  overflow: hidden;
+  animation: fadeInSimple 0.4s ease;
+}
+
+.bear-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.bear-title {
+  margin: 0 0 6px;
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 10.5vw, 3.8rem);
+  font-weight: 400;
+  color: #fff8f0;
+  text-shadow: 0 4px 22px rgba(235, 112, 152, 0.5);
+}
+
+.bear-subtitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.02rem, 3.8vw, 1.18rem);
+  color: var(--gold-light);
+  min-height: 1.5em;
+  transition: opacity 0.25s ease;
+}
+
+.bear-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  flex: 1;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+}
+
+.bear-stage:active {
+  cursor: grabbing;
+}
+
+.bear-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Botones del modal: SOLO "¡Abrazito!" y "Volver a la carta" */
+.bear-actions {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 360px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-hug {
+  width: 100%;
+  padding: 15px 24px;
+  border-radius: 999px;
+  border: 1.5px solid #fff2cf;
+  background: linear-gradient(135deg, #d7b269 0%, #f0d79e 50%, #c89d50 100%);
+  color: #3f0e21;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(10, 2, 8, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-hug:hover {
+  filter: brightness(1.04);
+}
+
+.btn-hug:active {
+  transform: scale(0.96);
+}
+
+.btn-bear-back {
+  width: 100%;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(231, 206, 147, 0.42);
+  background: rgba(28, 10, 18, 0.56);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-bear-back:hover {
+  background: rgba(68, 22, 42, 0.68);
+}
+
+.btn-bear-back:active {
+  transform: scale(0.97);
+}
+
+/* ---- RESPALDO SVG DEL OSO (por si WebGL no está disponible) ---- */
+.bear-svg-wrap {
+  width: min(74vw, 290px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bear-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.42));
+}
+
+.bear-svg-wrap .svg-arm-left,
+.bear-svg-wrap .svg-arm-right {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+}
+
+.bear-svg-wrap .svg-arm-left { transform-origin: 85% 22%; }
+.bear-svg-wrap .svg-arm-right { transform-origin: 15% 22%; }
+.bear-svg-wrap .svg-heart {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: svgHeartBeat 1.4s ease-in-out infinite;
+}
+
+.bear-svg-wrap.is-hugging .svg-arm-left { transform: rotate(-28deg) translate(8px, 6px); }
+.bear-svg-wrap.is-hugging .svg-arm-right { transform: rotate(28deg) translate(-8px, 6px); }
+.bear-svg-wrap.is-hugging .svg-body-group {
+  animation: svgBearSway 0.65s ease-in-out 2;
+  transform-origin: 50% 85%;
+}
+
+@keyframes svgHeartBeat {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.08); }
+  36% { transform: scale(1.02); }
+  52% { transform: scale(1.1); }
+}
+
+@keyframes svgBearSway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}

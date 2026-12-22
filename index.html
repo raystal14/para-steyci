@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2a0d1e" />
+  <title>Para Steyci 💌</title>
+
+  <!-- Vista previa elegante al compartir el enlace por WhatsApp -->
+  <!-- Nota: si subes la web a Netlify/Vercel, reemplaza "TU-DOMINIO.com" por tu URL real -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tengo algo especial para ti, Steyci 💌" />
+  <meta property="og:description" content="Toca para abrir este sobre especial." />
+  <meta property="og:image" content="https://TU-DOMINIO.com/img/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Tipografías editoriales y manuscritas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Hojas de estilo organizadas por sección -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/intro-sobre.css" />
+  <link rel="stylesheet" href="css/carta-polaroid.css" />
+  <link rel="stylesheet" href="css/detalles.css" />
+  <link rel="stylesheet" href="css/oso.css" />
+</head>
+<body>
+  <!-- Halos de luz suaves, bokeh cálido y lluvia continua de pétalos de rosa -->
+  <div class="bg-aura" aria-hidden="true"></div>
+  <div class="bg-bokeh" aria-hidden="true"></div>
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       1. INTRO CINEMATOGRÁFICA 3D (4 SEGUNDOS)
+       ========================================================= -->
+  <section id="intro-overlay" class="intro-overlay" aria-label="Animación inicial">
+    <div id="intro-stage" class="intro-stage"></div>
+    <div class="intro-scrim" aria-hidden="true"></div>
+    <div class="intro-copy">
+      <p class="intro-eyebrow">Un detalle hecho para ti</p>
+      <h1 id="intro-title" class="intro-title">Para Steyci</h1>
+    </div>
+    <button id="btn-skip-intro" class="intro-skip" type="button">Saltar</button>
+    <div class="intro-progress-track" aria-hidden="true">
+      <div id="intro-progress-bar" class="intro-progress-bar"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. FLORACIÓN DE ROSAS EN 3D (2 SEGUNDOS AL ABRIR)
+       ========================================================= -->
+  <div id="roses-overlay" class="roses-overlay" aria-hidden="true">
+    <div id="roses-stage" class="roses-stage"></div>
+  </div>
+
+  <!-- =========================================================
+       3. CONTROL SUPERIOR DISCRETO (REPETIR INTRO 3D)
+       ========================================================= -->
+  <header class="top-controls" aria-label="Control">
+    <button id="btn-replay-intro" class="circle-control" type="button" title="Repetir intro 3D" aria-label="Repetir intro 3D">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- =========================================================
+       4. CONTENIDO PRINCIPAL
+       ========================================================= -->
+  <main id="app-main" class="app-main">
+
+    <!-- VISTA A: SOBRE CERRADO 3D DE LUJO -->
+    <section id="envelope-view" class="envelope-view" aria-label="Sobre cerrado">
+      <p class="envelope-eyebrow">Especialmente para</p>
+      <h2 id="envelope-recipient" class="envelope-recipient">Steyci</h2>
+
+      <div class="envelope-stage">
+        <div class="envelope-spotlight" aria-hidden="true"></div>
+        <button id="envelope-btn" class="envelope-btn" type="button" aria-label="Tocar para abrir el sobre">
+          <div id="envelope-3d" class="envelope-3d">
+            <!-- Cuerpo trasero + forro interior dorado -->
+            <div class="env-back">
+              <div class="env-liner"></div>
+            </div>
+
+            <!-- Carta interior que asoma al abrir -->
+            <div class="env-letter-peek">
+              <span class="peek-ornament" aria-hidden="true">✦</span>
+              <span id="peek-title">Para Steyci...</span>
+            </div>
+
+            <!-- Bolsillo frontal SVG con bordes exactamente redondeados y líneas doradas -->
+            <svg class="env-front-svg" viewBox="0 0 340 224" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="envLeft" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f7efe3" />
+                  <stop offset="100%" stop-color="#e5d3bc" />
+                </linearGradient>
+                <linearGradient id="envRight" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f3e9da" />
+                  <stop offset="100%" stop-color="#dfc8ae" />
+                </linearGradient>
+                <linearGradient id="envBottom" x1="0.5" y1="0" x2="0.5" y2="1">
+                  <stop offset="0%" stop-color="#fdf8f0" />
+                  <stop offset="65%" stop-color="#f0e1cd" />
+                  <stop offset="100%" stop-color="#e2cbb0" />
+                </linearGradient>
+                <clipPath id="envBodyClip">
+                  <rect x="0" y="0" width="340" height="224" rx="14" ry="14" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#envBodyClip)">
+                <!-- Solapa izquierda -->
+                <polygon points="0,0 172,114 0,224" fill="url(#envLeft)" />
+                <!-- Solapa derecha -->
+                <polygon points="340,0 168,114 340,224" fill="url(#envRight)" />
+                <!-- Solapa inferior -->
+                <path d="M0,224 L158,108 Q170,99 182,108 L340,224 Z" fill="url(#envBottom)" />
+                <!-- Líneas de pliegue doradas -->
+                <path d="M0,224 L158,108 Q170,99 182,108 L340,224" fill="none" stroke="#c8a25a" stroke-opacity="0.48" stroke-width="1.2" />
+                <line x1="0" y1="0" x2="152" y2="112" stroke="#b99047" stroke-opacity="0.22" stroke-width="1" />
+                <line x1="340" y1="0" x2="188" y2="112" stroke="#b99047" stroke-opacity="0.22" stroke-width="1" />
+              </g>
+              <!-- Marco fino dorado perimetral -->
+              <rect x="0.75" y="0.75" width="338.5" height="222.5" rx="13.5" ry="13.5" fill="none" stroke="#c8a25a" stroke-opacity="0.52" stroke-width="1.5" />
+            </svg>
+
+            <!-- Solapa superior giratoria en 3D (esquinas exactamente redondeadas r=14, cero picos blancos) -->
+            <div class="env-flap">
+              <svg class="env-flap-svg" viewBox="0 0 340 132" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="envFlapGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+                    <stop offset="0%" stop-color="#fffaf2" />
+                    <stop offset="55%" stop-color="#f3e5d2" />
+                    <stop offset="100%" stop-color="#e3cca8" />
+                  </linearGradient>
+                </defs>
+                <path d="M0,14 A14,14 0 0,1 14,0 L326,0 A14,14 0 0,1 340,14 L340,16 L181,123 Q170,130 159,123 L0,16 Z" fill="url(#envFlapGrad)" />
+                <path d="M0.75,14 A13.25,13.25 0 0,1 14,0.75 L326,0.75 A13.25,13.25 0 0,1 339.25,14 L339.25,15.5 L180.5,122.2 Q170,129 159.5,122.2 L0.75,15.5 Z" fill="none" stroke="#c8a25a" stroke-opacity="0.62" stroke-width="1.4" />
+                <path d="M9,4 L164,109 Q170,113 176,109 L331,4" fill="none" stroke="#c8a25a" stroke-opacity="0.28" stroke-width="0.9" />
+              </svg>
+            </div>
+
+            <!-- Sello de lacre orgánico vino con anillo dorado y monograma -->
+            <div class="env-seal">
+              <svg class="env-seal-svg" viewBox="0 0 88 88" aria-hidden="true">
+                <defs>
+                  <radialGradient id="waxGrad" cx="35%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#b52d52" />
+                    <stop offset="52%" stop-color="#7c1833" />
+                    <stop offset="100%" stop-color="#470919" />
+                  </radialGradient>
+                </defs>
+                <path d="M44,5 C51,3 57,7 63,11 C69,14 76,19 78,26 C81,33 84,40 82,48 C80,56 76,63 70,69 C64,75 56,81 48,82 C40,83 32,80 25,76 C18,71 11,65 8,57 C5,49 4,41 6,33 C8,25 14,18 21,13 C28,8 36,6 44,5 Z" fill="url(#waxGrad)" stroke="#e7ce93" stroke-opacity="0.88" stroke-width="2" />
+                <circle cx="44" cy="44" r="30" fill="none" stroke="#e7ce93" stroke-opacity="0.62" stroke-width="1.2" />
+                <circle cx="44" cy="44" r="25.5" fill="none" stroke="#e7ce93" stroke-opacity="0.28" stroke-width="0.8" />
+                <path d="M24,30 A24,24 0 0,1 55,21" fill="none" stroke="#fff3e6" stroke-opacity="0.26" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <span id="seal-initial" class="env-seal-letter">S</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <p class="envelope-hint">Toca el sobre para abrirlo</p>
+    </section>
+
+    <!-- VISTA B: EXPERIENCIA ABIERTA (CARTA + DETALLES) -->
+    <div id="opened-experience" class="opened-experience" hidden>
+
+      <!-- SUB-VISTA: CARTA EDITORIAL 2D + POLAROID -->
+      <section id="view-carta" class="tab-view is-active" aria-label="Carta para Steyci">
+        <article class="letter-paper">
+          <!-- Marco fino dorado interior -->
+          <span class="letter-frame-outer" aria-hidden="true"></span>
+          <span class="letter-frame-inner" aria-hidden="true"></span>
+
+          <!-- Filigranas barrocas doradas en las 4 esquinas -->
+          <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+          <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+          <div class="letter-inner">
+            <h2 id="letter-title" class="letter-title">Para Steyci...</h2>
+            <div class="letter-title-divider" aria-hidden="true">
+              <span class="div-line"></span>
+              <span class="div-diamond">✦</span>
+              <span class="div-line"></span>
+            </div>
+
+            <div id="letter-body" class="letter-body"></div>
+            <p id="letter-pd" class="letter-pd"></p>
+
+            <!-- Polaroid ligeramente inclinada con cinta washi tape -->
+            <figure class="letter-polaroid-wrap">
+              <span class="washi-tape" aria-hidden="true"></span>
+              <button id="polaroid-open-btn" class="letter-polaroid" type="button" aria-label="Ver foto en grande">
+                <div class="polaroid-photo-frame">
+                  <img
+                    id="letter-photo"
+                    class="polaroid-photo"
+                    src="img/steyci.jpg"
+                    alt="Foto especial de Steyci"
+                    loading="eager"
+                  />
+                  <div id="letter-photo-fallback" class="polaroid-fallback" hidden>
+                    <span class="fallback-monogram">S</span>
+                    <span class="fallback-note">Coloca tu foto en<br /><strong>img/steyci.jpg</strong></span>
+                  </div>
+                </div>
+                <figcaption id="letter-photo-caption" class="polaroid-caption">La protagonista de todo esto 💕</figcaption>
+              </button>
+            </figure>
+
+            <p id="letter-closing" class="letter-closing"></p>
+
+            <div class="love-cta-wrap">
+              <button id="btn-love" class="btn-love" type="button">
+                <span class="btn-love-shimmer" aria-hidden="true"></span>
+                <span id="btn-love-text" class="btn-love-label">Me encantó 💖</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <div class="letter-footer-actions">
+          <button id="btn-close-envelope" class="btn-close-again" type="button">Volver al sobre</button>
+        </div>
+      </section>
+
+      <!-- SUB-VISTA: 4 COSAS QUE ME GUSTAN DE TI -->
+      <section id="view-detalles" class="tab-view" aria-label="4 cosas que me gustan de ti" hidden>
+        <p class="section-eyebrow">DETALLES</p>
+        <h2 id="detalles-title" class="section-title">4 cosas que me gustan de ti</h2>
+
+        <div class="mode-switch" role="tablist" aria-label="Modo de visualización">
+          <button id="mode-deck" class="mode-btn is-active" type="button" role="tab" aria-selected="true">Mazo</button>
+          <button id="mode-grid" class="mode-btn" type="button" role="tab" aria-selected="false">Cuadrícula</button>
+        </div>
+
+        <!-- Modo Mazo interactivo -->
+        <div id="deck-container" class="deck-container">
+          <div id="card-deck" class="card-deck" aria-live="polite"></div>
+          <div class="deck-controls">
+            <button id="deck-prev" class="deck-nav-btn" type="button" aria-label="Tarjeta anterior">←</button>
+            <span id="deck-counter" class="deck-counter">1 / 4</span>
+            <button id="deck-next" class="deck-nav-btn" type="button" aria-label="Tarjeta siguiente">→</button>
+          </div>
+          <p class="deck-hint">Desliza o toca la tarjeta para ampliarla</p>
+        </div>
+
+        <!-- Modo Cuadrícula -->
+        <div id="grid-container" class="grid-container" hidden></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       5. BARRA DE NAVEGACIÓN INFERIOR (SOLO CARTA | DETALLES)
+       ========================================================= -->
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Navegación principal" hidden>
+    <button id="tab-carta" class="nav-pill-btn is-active" type="button">Carta</button>
+    <span class="nav-divider" aria-hidden="true"></span>
+    <button id="tab-detalles" class="nav-pill-btn" type="button">Detalles</button>
+  </nav>
+
+  <!-- =========================================================
+       6. LIGHTBOX (FOTO DE STEYCI Y TARJETAS AMPLIADAS)
+       ========================================================= -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Cerrar vista ampliada">✕</button>
+    <div id="lightbox-content" class="lightbox-content"></div>
+  </div>
+
+  <!-- =========================================================
+       7. MODAL DEL OSO 3D ARTICULADO (ABRAZO REAL)
+       ========================================================= -->
+  <section id="bear-modal" class="bear-modal" role="dialog" aria-modal="true" aria-label="Un abrazo para ti" hidden>
+    <div class="bear-header">
+      <h2 class="bear-title">Un abrazo para ti</h2>
+      <p id="bear-subtitle" class="bear-subtitle">Arrastra para girarlo o tócalo para abrazarlo</p>
+    </div>
+
+    <div id="bear-stage" class="bear-stage" aria-label="Oso 3D interactivo"></div>
+
+    <div class="bear-actions">
+      <button id="btn-hug" class="btn-hug" type="button">¡Abrazito! 💕</button>
+      <button id="btn-bear-back" class="btn-bear-back" type="button">Volver a la carta</button>
+    </div>
+  </section>
+
+  <!-- Librería Three.js (r128 UMD compatible con global window.THREE) -->
+  <!-- Si no hay internet, cada escena usa automáticamente su respaldo en Canvas 2D / SVG -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+
+  <!-- Scripts separados por responsabilidad (sin módulos ES para funcionar también abriendo el archivo directo) -->
+  <script src="js/config.js"></script>
+  <script src="js/petalos.js"></script>
+  <script src="js/escena-intro.js"></script>
+  <script src="js/escena-rosas.js"></script>
+  <script src="js/escena-oso.js"></script>
+  <script src="js/ui-detalles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
